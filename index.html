@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio - Start</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body><div class="screen">
+<h1 id="title">YOUR NAME</h1>
+<div class="hint">SITE 1101 · PERSONAL PORTFOLIO</div>
+<div class="menu" id="menu">
+  <div data-go="play.html">PLAYABLE</div>
+  <div data-go="home.html">CLASSIC PORTFOLIO</div>
+</div>
+<div class="hint">[Z or ENTER - confirm]<br>[UP / DOWN - choose]</div>
+</div>
+<script src="js/content.js"></script>
+<script>
+document.getElementById('title').textContent = CONTENT.name.toUpperCase();
+const items=[...document.querySelectorAll('#menu div')];let s=0;
+const draw=()=>items.forEach((e,i)=>e.classList.toggle('sel',i===s));draw();
+const go=()=>location.href=items[s].dataset.go;
+items.forEach((e,i)=>{e.onmouseenter=()=>{s=i;draw()};e.onclick=()=>{s=i;go()}});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+ if(k==='arrowup'||k==='w'){s=(s+items.length-1)%items.length;draw()}
+ else if(k==='arrowdown'||k==='s'){s=(s+1)%items.length;draw()}
+ else if(k==='z'||k==='enter'||k===' '){go()}});
+</script></body></html>

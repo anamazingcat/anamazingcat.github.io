@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+:root{--bg:#05060c;--panel:#0d1226;--ice:#cfe0ff;--gold:#ffd23f;--red:#ff2b2b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ice);font-family:system-ui,sans-serif;line-height:1.6}
+h1,h2,h3,.px{font-family:'Press Start 2P',monospace;font-weight:400;line-height:1.5}
+a{color:var(--gold)}
+.screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-family:'Press Start 2P',monospace;text-align:center;padding:16px}
+.screen h1{font-size:clamp(18px,4vw,32px);color:#fff;margin:0}
+.menu{display:flex;flex-direction:column;gap:18px;font-size:clamp(12px,2.4vw,18px)}
+.menu div{cursor:pointer;color:#fff;padding-left:28px;position:relative}
+.menu div.sel{color:var(--gold)}
+.menu div.sel::before{content:"";position:absolute;left:0;top:50%;width:16px;height:14px;transform:translateY(-50%);background:var(--red);clip-path:polygon(50% 100%,0 40%,0 15%,25% 0,50% 20%,75% 0,100% 15%,100% 40%)}
+.hint{font-size:10px;color:#888;line-height:2}
+#game{display:block;width:min(100vw,960px);aspect-ratio:16/9;image-rendering:pixelated;background:#000;margin:0 auto;border:2px solid #fff}
+.gwrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:'Press Start 2P',monospace;font-size:10px;padding:8px}
+.pad{display:none;gap:8px}.pad button{width:54px;height:54px;font:inherit;background:#222;color:#fff;border:2px solid #fff;touch-action:none}
+@media (pointer:coarse){.pad{display:flex}}
+nav{display:flex;flex-wrap:wrap;gap:16px;padding:16px 24px;background:var(--panel);border-bottom:2px solid #fff;font-family:'Press Start 2P',monospace;font-size:11px}
+nav a{text-decoration:none;color:#fff}nav a.on,nav a:hover{color:var(--gold)}
+main{max-width:900px;margin:0 auto;padding:32px 20px}
+.hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.hero img{width:200px;height:200px;object-fit:cover;border:3px solid #fff;background:var(--panel)}
+.card{background:var(--panel);border:2px solid #fff;padding:16px;margin:20px 0}
+.card img{max-width:100%;border:2px solid #333;margin-top:8px}
+footer{border-top:2px solid #fff;padding:20px;text-align:center;background:var(--panel);font-size:14px}
+footer svg{width:28px;height:28px;fill:#fff;vertical-align:middle}footer a:hover svg{fill:var(--gold)}
