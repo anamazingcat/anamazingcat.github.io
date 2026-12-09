@@ -1,5 +1,10 @@
 // Snowdin-inspired portfolio game. All art is drawn in code (original, no ripped assets).
 (() => {
+// If play.html doesn't load audio.js, load it here; until it arrives SFX is a silent stub so the game never crashes.
+if (!window.SFX) {
+  window.SFX = { select() {} };
+  document.head.appendChild(Object.assign(document.createElement('script'), { src: 'js/audio.js' }));
+}
 const W = 320, H = 180, FONT = "'Press Start 2P'";
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
 cv.width = W; cv.height = H;
@@ -40,8 +45,9 @@ function wrap(t, max) {
   for (const w of t.split(' ')) { const test = l ? l + ' ' + w : w; if (ctx.measureText(test).width > max && l) { out.push(l); l = w; } else l = test; }
   out.push(l); return out;
 }
-function open(p) { mode = 'menu'; D = { place: p, sel: 0 }; }
+function open(p) { mode = 'menu'; D = { place: p, sel: 0 }; SFX.select(); }
 function openText(item) {
+  SFX.select();
   ctx.font = `6px ${FONT}`;
   const lines = wrap('* ' + item.text, 268), pages = [];
   for (let i = 0; i < lines.length; i += 3) pages.push(lines.slice(i, i + 3));
@@ -62,8 +68,8 @@ function update(dt) {
     const n = near(); if (n && hit('z','enter',' ')) open(n);
   } else if (mode === 'menu') {
     const n = D.place.items.length;
-    if (hit('arrowup','w')) D.sel = (D.sel + n - 1) % n;
-    if (hit('arrowdown','s')) D.sel = (D.sel + 1) % n;
+    if (hit('arrowup','w')) { D.sel = (D.sel + n - 1) % n; SFX.select(); }
+    if (hit('arrowdown','s')) { D.sel = (D.sel + 1) % n; SFX.select(); }
     if (hit('z','enter',' ')) openText(D.place.items[D.sel]);
     else if (hit('x','escape')) mode = 'walk';
   } else {

@@ -1,4 +1,5 @@
 // Renders nav + footer + content for the classic pages (home / about / projects).
+document.head.appendChild(Object.assign(document.createElement('script'), { src: 'js/audio.js' }));
 (() => {
   const C = CONTENT, page = document.body.dataset.page;
   const links = [['home.html','Home','home'],['about.html','About','about'],['projects.html','Projects','projects'],['play.html','Play the game',''],['index.html','Start screen','']];
