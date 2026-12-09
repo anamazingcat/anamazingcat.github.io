@@ -17,8 +17,8 @@ const CONTENT = {
     { label: "Tools", text: "Linux, Git, useless cli/tui tools i have written in golang" }
   ],
   projects: [
-    { title: "Project 1: Logic Gates", description: "As a team 67, we constructed AND, OR, XOR and NAND using transistors", image: "assets/subaru-sprite.png" },
-    { title: "Project 2: Hour of Code", description: "We run Hour of Code/Ai with a community that needed our support", image: "assets/subaru-sprite.png" },
-    { title: "Project 3: Robotics", description: "We constructed a line follower robot to solve both a simple rectangular and complex path", image: "assets/subaru-sprite.png" }
+    { title: "Project 1: Logic Gates", description: "As a team 67, we constructed AND, OR, XOR and NAND using transistors", image: "assets/project1.png" },
+    { title: "Project 2: Hour of Code", description: "We run Hour of Code/Ai with a community that needed our support", image: "assets/project2.png" },
+    { title: "Project 3: Robotics", description: "We constructed a line follower robot to solve both a simple rectangular and complex path", image: "assets/project3.png" }
   ]
 };
