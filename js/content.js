@@ -9,12 +9,12 @@ const CONTENT = {
     ""
   ],
   education: [
-    { label: "ADA University", text: "Computer Science, First year students(2026)" },
+    { label: "ADA University", text: "Computer Science, First year student(2026)" },
     { label: "Achievements", text: "RFO 2024 Silver, RFO 2025 Bronze, RFO 2026 Silver, ICPC 1/4 honorable" }
   ],
   skills: [
-    { label: "Languages", text: "Golang, Java, Python, C/CPP, Javascript/Typescript" },
-    { label: "Tools", text: "Linux, Git, useless cli/tui tools i have written in golang" }
+    { label: "Languages", text: "Golang, Java, Python, C/CPP, Javascript/Typescript, Bash" },
+    { label: "Tools&systems", text: "Linux(fedora), Git, Docker/Podman, Nginx, Github actions" }
   ],
   projects: [
     { title: "Project 1: Logic Gates", description: "As a team 67, we constructed AND, OR, XOR and NAND using transistors", image: "assets/project1.png" },
