@@ -17,6 +17,7 @@ const CONTENT = {
     "Currently trying to learn new things and improve myself"
   ],
   education: [
+    { label: "147 THL", text: "From 2019 to 2026, graduated with 4.6/5 GPA (and without a kneecap)" },
     { label: "ADA University", text: "Computer Science, First year student(2026)" },
     { label: "Achievements", text: ["RFO 2024 Silver", "RFO 2025 Bronze", "RFO 2026 Silver", "ICPC 1/4 honorable"] }
   ],
