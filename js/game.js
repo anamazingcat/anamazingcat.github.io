@@ -2,7 +2,7 @@
 (() => {
 // If play.html doesn't load audio.js, load it here; until it arrives SFX is a silent stub so the game never crashes.
 if (!window.SFX) {
-  window.SFX = { select() {} };
+  window.SFX = { select() {}, talkStart() {}, talkStop() {} };
   document.head.appendChild(Object.assign(document.createElement('script'), { src: 'js/audio.js' }));
 }
 const W = 320, H = 180, FONT = "'Press Start 2P'";
@@ -33,6 +33,7 @@ const hit = (...ks) => ks.some(k => pressed[k]);
 
 // ---------- state ----------
 const P = { x: 148, y: 128, dir: 'down', t: 0, moving: false };
+let talking = false; // true while a dialogue box is typing (drives the blip sound)
 let mode = 'walk', D = null; // D = dialog {place, sel, pages, pi, shown}
 const feet = (x, y) => [x + 4, y + 14, 8, 6];
 const overlap = (a, b) => a[0] < b[0]+b[2] && a[0]+a[2] > b[0] && a[1] < b[1]+b[3] && a[1]+a[3] > b[1];
@@ -88,6 +89,8 @@ function update(dt) {
     if (hit('z','enter',' ')) { if (D.shown < total) D.shown = total; else if (D.pi < D.pages.length - 1) { D.pi++; D.shown = 0; } else if (D.item.url) openLink(D.item.url); else mode = 'menu'; }
     else if (hit('x','escape')) mode = 'menu';
   }
+  const typing = mode === 'text' && D.shown < D.pages[D.pi].join('').length;
+  if (typing !== talking) { talking = typing; const f = typing ? SFX.talkStart : SFX.talkStop; if (f) f.call(SFX); }
   for (const k in pressed) delete pressed[k];
 }
 

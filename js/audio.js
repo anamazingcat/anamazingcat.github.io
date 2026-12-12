@@ -1,4 +1,5 @@
 // Shared audio. Put these files in /assets:
+//   Flowey Dialogue Sound Effect (Undertale Character Voice Beeps) [A9D_Uu5WoHQ].mp3 (typing blips) ·
 //   re-zero-return-by-death.mp3 · Snowdin Town [vYyLL9QstbI].mp3 · undertale-select-sound.mp3 · Menu (Full) [q2IYscs_8uY].mp3
 // - Return by Death plays when you switch between the classic site and the playable game
 // - Select sound is exposed as SFX.select() for the game menus
@@ -30,6 +31,9 @@
   }
 
   const sel = new Audio(A('undertale-select-sound.mp3'));
+  // Typing blips: created on first use, loops while a dialogue box is typing out, stops when the box finishes.
+  let talk = null;
+  const getTalk = () => talk || (talk = Object.assign(new Audio(A('Flowey Dialogue Sound Effect (Undertale Character Voice Beeps) [A9D_Uu5WoHQ].mp3')), { loop: true, volume: 0.5, muted }));
   const track = { play: ['Snowdin Town [vYyLL9QstbI].mp3', 0.35], menu: ['Menu (Full) [q2IYscs_8uY].mp3', 0.5] }[page];
   if (track) {
     const bgm = new Audio(A(track[0]));
@@ -48,11 +52,13 @@
     play(bgm, show);
     addEventListener('keydown', e => {
       if (e.key.toLowerCase() !== 'm') return;
-      muted = !muted; bgm.muted = muted; sessionStorage.setItem('muted', muted ? '1' : '0'); show();
+      muted = !muted; bgm.muted = muted; if (talk) talk.muted = muted; sessionStorage.setItem('muted', muted ? '1' : '0'); show();
     });
   }
 
   window.SFX = {
-    select() { if (muted) return; const a = sel.cloneNode(); a.volume = 0.6; a.play().catch(() => {}); }
+    select() { if (muted) return; const a = sel.cloneNode(); a.volume = 0.6; a.play().catch(() => {}); },
+    talkStart() { if (muted) return; const t = getTalk(); t.currentTime = 0; t.play().catch(() => {}); },
+    talkStop() { if (talk) talk.pause(); }
   };
 })();
