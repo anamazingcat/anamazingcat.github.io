@@ -6,14 +6,18 @@ const CONTENT = {
   tagline: "Currently student at ADA University",
   github: "https://github.com/anamazingcat/anamazingcat.github.io",
   photo: "assets/profile.jpeg",
+  intro: [
+    "Im Mirrahim, a first-year Computer Science student at ADA University.",
+    "I spent 3 years in competitive programming and won a few medals along the way (RFO silver, bronze, silver).",
+  ],
   about: [
     "Howdy",
     "Im Mirrahim",
-    "Someone who wasted his 3 years in competitive programming",
-    "Currently just trying to learn new things i was supposed to learn years ago"
+    "I have nearly 3 years of experience in competitive programming",
+    "Currently trying to learn new things and improve myself"
   ],
   education: [
-    { label: "ADA University", text: "Computer Science, First year students(2026)" },
+    { label: "ADA University", text: "Computer Science, First year student(2026)" },
     { label: "Achievements", text: ["RFO 2024 Silver", "RFO 2025 Bronze", "RFO 2026 Silver", "ICPC 1/4 honorable"] }
   ],
   skills: [
