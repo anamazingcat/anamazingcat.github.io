@@ -5,7 +5,7 @@ const CONTENT = {
   name: "Mirrahim Mirvalishli",
   tagline: "Currently student at ADA University",
   github: "https://github.com/anamazingcat/anamazingcat.github.io",
-  photo: "assets/subaru-sprite.png",
+  photo: "assets/profile.jpeg",
   about: [
     "Howdy",
     "Im Mirrahim",
