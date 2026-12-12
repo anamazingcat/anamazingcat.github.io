@@ -4,8 +4,8 @@ My personal website for **SITE 1101 (Principles of Information Systems)** at ADA
 I didn't want to make one more page with a photo and a list of skills, so the site has two versions of itself:
 a normal portfolio, and a small snowy town you can walk around and talk to.
  
-- Live site: https://anamazingcat.github.io/portfolio/
-- Repository: https://github.com/anamazingcat/portfolio
+- Live site: https://anamazingcat.github.io/
+- Repository: https://github.com/anamazingcat/anamazingcat.github.io
  
 ## What you can do here
  
