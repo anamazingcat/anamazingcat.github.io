@@ -3,8 +3,8 @@
 Personal portfolio for **SITE 1101: Principles of Information Systems** (ADA University).
 You can read it like a normal website, or walk around a small snowy town and talk to the buildings.
  
-- **Live site:** https://anamazingcat.github.io/portfolio/
-- **Repository:** https://github.com/anamazingcat/portfolio
+- **Live site:** https://anamazingcat.github.io/
+- **Repository:** https://github.com/anamazingcat.github.io
  
 ## Two ways to see it
  
