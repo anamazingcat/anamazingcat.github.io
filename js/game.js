@@ -13,9 +13,9 @@ const C = CONTENT;
 // ---------- places (text comes from content.js) ----------
 const places = [
   { title: 'SNOWTEL - Education', items: C.education, solid: [4,14,56,78],  zone: [22,92,22,12] },
-  { title: "GRILLBY'S - Projects", items: C.projects.map(p => ({ label: p.title, text: p.description })), solid: [84,40,76,52], zone: [112,92,26,12] },
+  { title: "GRILLBY'S - Projects", items: C.projects.map(p => ({ label: p.title, text: p.description, url: p.video })), solid: [84,40,76,52], zone: [112,92,26,12] },
   { title: 'SHOP - Skills', items: C.skills, solid: [228,56,84,40], zone: [256,96,24,12] },
-  { title: 'TREE - About & Contact', items: [{ label: 'About me', text: C.about }, { label: 'GitHub', text: C.github }], solid: [178,98,12,10], zone: [172,106,24,12] }
+  { title: 'TREE - About & Contact', items: [{ label: 'About me', text: C.about }, { label: 'GitHub', text: C.github, url: C.github }], solid: [178,98,12,10], zone: [172,106,24,12] }
 ];
 const walls = [[0,0,W,30],[0,150,110,30],[206,150,114,30],...places.map(p => p.solid)];
 
@@ -53,13 +53,15 @@ function wrap(t, max) {
   }
   out.push(l); return out;
 }
+// Open a link from inside the game (called right after a key press, so browsers allow the new tab).
+function openLink(url) { const w = window.open(url, '_blank'); if (w) w.opener = null; else location.href = url; }
 function open(p) { mode = 'menu'; D = { place: p, sel: 0 }; SFX.select(); }
 function openText(item) {
   SFX.select();
   ctx.font = `6px ${FONT}`;
   const lines = [].concat(item.text).flatMap(p => wrap('* ' + p, 256).map((l, i) => i ? '  ' + l : l)), pages = [];
   for (let i = 0; i < lines.length; i += 3) pages.push(lines.slice(i, i + 3));
-  Object.assign(D, { pages, pi: 0, shown: 0 }); mode = 'text';
+  Object.assign(D, { pages, pi: 0, shown: 0, item }); mode = 'text';
 }
 
 // ---------- update ----------
@@ -83,7 +85,7 @@ function update(dt) {
   } else {
     const total = D.pages[D.pi].join('').length;
     D.shown = Math.min(total, D.shown + dt * 45);
-    if (hit('z','enter',' ')) { if (D.shown < total) D.shown = total; else if (D.pi < D.pages.length - 1) { D.pi++; D.shown = 0; } else mode = 'menu'; }
+    if (hit('z','enter',' ')) { if (D.shown < total) D.shown = total; else if (D.pi < D.pages.length - 1) { D.pi++; D.shown = 0; } else if (D.item.url) openLink(D.item.url); else mode = 'menu'; }
     else if (hit('x','escape')) mode = 'menu';
   }
   for (const k in pressed) delete pressed[k];
@@ -198,7 +200,7 @@ function draw(t) {
     ctx.font = `6px ${FONT}`; ctx.fillStyle = '#fff';
     let left = Math.floor(D.shown);
     D.pages[D.pi].forEach((l, i) => { ctx.fillText(l.slice(0, Math.max(0, left)), 24, 130 + i * 12); left -= l.length; });
-    if (D.shown >= D.pages[D.pi].join('').length) ctx.fillText(D.pi < D.pages.length - 1 ? 'v' : 'x', 292, 166);
+    if (D.shown >= D.pages[D.pi].join('').length) { const last = D.pi === D.pages.length - 1; ctx.fillText(last ? 'x' : 'v', 292, 166); if (last && D.item.url) { ctx.fillStyle = '#ffd23f'; ctx.fillText('Z: OPEN LINK    X: BACK', 24, 166); } }
   }
 }
 
