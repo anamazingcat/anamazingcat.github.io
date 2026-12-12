@@ -15,7 +15,7 @@ const places = [
   { title: 'SNOWTEL - Education', items: C.education, solid: [4,14,56,78],  zone: [22,92,22,12] },
   { title: "GRILLBY'S - Projects", items: C.projects.map(p => ({ label: p.title, text: p.description })), solid: [84,40,76,52], zone: [112,92,26,12] },
   { title: 'SHOP - Skills', items: C.skills, solid: [228,56,84,40], zone: [256,96,24,12] },
-  { title: 'TREE - About & Contact', items: [{ label: 'About me', text: C.about.join(' ') }, { label: 'GitHub', text: C.github }], solid: [178,98,12,10], zone: [172,106,24,12] }
+  { title: 'TREE - About & Contact', items: [{ label: 'About me', text: C.about }, { label: 'GitHub', text: C.github }], solid: [178,98,12,10], zone: [172,106,24,12] }
 ];
 const walls = [[0,0,W,30],[0,150,110,30],[206,150,114,30],...places.map(p => p.solid)];
 
@@ -42,14 +42,22 @@ const near = () => places.find(p => overlap(feet(P.x, P.y), p.zone));
 // ---------- text helpers ----------
 function wrap(t, max) {
   const out = []; let l = '';
-  for (const w of t.split(' ')) { const test = l ? l + ' ' + w : w; if (ctx.measureText(test).width > max && l) { out.push(l); l = w; } else l = test; }
+  for (let w of t.split(' ')) {
+    for (;;) {
+      const pre = l ? l + ' ' : '';
+      if (ctx.measureText(pre + w).width <= max) { l = pre + w; break; }
+      if (ctx.measureText(w).width <= max) { out.push(l); l = w; break; }
+      let i = w.length; while (i > 1 && ctx.measureText(pre + w.slice(0, i)).width > max) i--; // very long word (URL): split it
+      out.push(pre + w.slice(0, i)); l = ''; w = w.slice(i);
+    }
+  }
   out.push(l); return out;
 }
 function open(p) { mode = 'menu'; D = { place: p, sel: 0 }; SFX.select(); }
 function openText(item) {
   SFX.select();
   ctx.font = `6px ${FONT}`;
-  const lines = wrap('* ' + item.text, 268), pages = [];
+  const lines = [].concat(item.text).flatMap(p => wrap('* ' + p, 256).map((l, i) => i ? '  ' + l : l)), pages = [];
   for (let i = 0; i < lines.length; i += 3) pages.push(lines.slice(i, i + 3));
   Object.assign(D, { pages, pi: 0, shown: 0 }); mode = 'text';
 }
